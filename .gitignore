@@ -32,5 +32,7 @@ uploads/
 Internal
 
 # Local development files
+/.env
 /.playwright-mcp/
 __pycache__/
+/DMS_Batch/data/

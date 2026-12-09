@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:simpleType name="Identifier">
+        <xs:restriction base="xs:token">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="128"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="access-logs">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="access" minOccurs="1" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:attribute name="id" type="Identifier" use="required"/>
+                        <xs:attribute name="document-ref" type="Identifier" use="required"/>
+                        <xs:attribute name="action" type="Identifier" use="required"/>
+                        <xs:attribute name="occurred-at" type="xs:dateTime" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="source" type="Identifier" use="required"/>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
