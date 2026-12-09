@@ -3,6 +3,7 @@ import type {
   CollectionResponse,
   DocumentRequest,
   DocumentResponse,
+  TagResponse,
 } from '../types';
 
 const API_BASE = '';
@@ -120,6 +121,24 @@ export function addDocumentToCollection(id: number, documentId: number): Promise
 
 export function removeDocumentFromCollection(id: number, documentId: number): Promise<void> {
   return request<void>(`/api/collections/${id}/documents/${documentId}`, { method: 'DELETE' });
+}
+
+// --- tags ---
+
+export function listTags(): Promise<TagResponse[]> {
+  return request<TagResponse[]>('/api/tags');
+}
+
+export function createTag(name: string): Promise<TagResponse> {
+  return request<TagResponse>('/api/tags', json({ name }));
+}
+
+export function assignTag(documentId: number, tagId: number): Promise<void> {
+  return request<void>(`/api/documents/${documentId}/tags/${tagId}`, { method: 'PUT' });
+}
+
+export function removeTag(documentId: number, tagId: number): Promise<void> {
+  return request<void>(`/api/documents/${documentId}/tags/${tagId}`, { method: 'DELETE' });
 }
 
 // --- health ---

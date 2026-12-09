@@ -1,6 +1,9 @@
 package at.fhtw.dto;
 
 import lombok.*;
+import com.fasterxml.jackson.annotation.JsonInclude;
+
+import java.util.List;
 
 @Getter
 @Setter
@@ -18,4 +21,6 @@ public class DocumentResponse {
     private String status;
     private String ocrText;
     private String summary;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private List<TagResponse> tags;
 }
