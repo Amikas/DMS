@@ -70,7 +70,9 @@ public class SearchService {
     public List<DocumentResponse> search(String query) {
         try {
             String body = objectMapper.writeValueAsString(Map.of(
-                    "query", Map.of("match", Map.of("content", query)),
+                    "query", Map.of("match", Map.of("content", Map.of(
+                            "query", query,
+                            "fuzziness", "AUTO"))),
                     "size", 50));
             String json = restClient.post()
                     .uri("/{index}/_search", index)
