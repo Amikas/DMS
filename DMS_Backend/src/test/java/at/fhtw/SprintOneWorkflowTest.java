@@ -147,6 +147,44 @@ class SprintOneWorkflowTest {
     }
 
     @Test
+    void createsListsAndAssignsTagsThroughRestApi() throws Exception {
+        MockMvc mvc = MockMvcBuilders.webAppContextSetup(context).build();
+        long documentId = documents.saveAndFlush(Document.builder().title("Tagged PDF").build()).getId();
+        JsonNode tag = json.readTree(mvc.perform(post("/api/tags")
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"name\":\" Coursework \"}"))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString());
+        long tagId = tag.get("id").asLong();
+        assertEquals("coursework", tag.get("name").asText());
+        mvc.perform(post("/api/tags").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"COURSEWORK\"}"))
+                .andExpect(status().isConflict());
+        mvc.perform(post("/api/tags").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\" \"}"))
+                .andExpect(status().isBadRequest());
+
+        JsonNode tagList = json.readTree(mvc.perform(get("/api/tags"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString());
+        assertEquals(tag, tagList.get(0));
+        mvc.perform(put("/api/documents/{id}/tags/{tagId}", documentId, Long.MAX_VALUE))
+                .andExpect(status().isNotFound());
+        mvc.perform(put("/api/documents/{id}/tags/{tagId}", documentId, tagId))
+                .andExpect(status().isNoContent());
+        mvc.perform(put("/api/documents/{id}/tags/{tagId}", documentId, tagId))
+                .andExpect(status().isNoContent());
+        JsonNode assigned = documentDetails(mvc, documentId).get("tags");
+        assertEquals(1, assigned.size());
+        assertEquals(tag, assigned.get(0));
+
+        mvc.perform(delete("/api/documents/{id}/tags/{tagId}", documentId, tagId))
+                .andExpect(status().isNoContent());
+        assertEquals(0, documentDetails(mvc, documentId).get("tags").size());
+        mvc.perform(put("/api/documents/{id}/tags/{tagId}", documentId, tagId))
+                .andExpect(status().isNoContent());
+        mvc.perform(delete("/api/documents/{id}", documentId)).andExpect(status().isNoContent());
+        mvc.perform(get("/api/tags")).andExpect(status().isOk());
+    }
+
+    @Test
     void documentsAndCollectionsPersistThroughRestApi() throws Exception {
         MockMvc mvc = MockMvcBuilders.webAppContextSetup(context).build();
         JsonNode document = json.readTree(mvc.perform(post("/api/documents")

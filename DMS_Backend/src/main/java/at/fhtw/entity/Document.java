@@ -6,6 +6,8 @@ import lombok.*;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @DynamicUpdate // Metadata edits must not overwrite the asynchronously saved summary.
@@ -51,6 +53,14 @@ public class Document {
     private String summary;
 
     private Instant summaryStartedAt;
+
+    @ManyToMany
+    @JoinTable(name = "document_tags",
+            joinColumns = @JoinColumn(name = "document_id"),
+            inverseJoinColumns = @JoinColumn(name = "tag_id"),
+            uniqueConstraints = @UniqueConstraint(columnNames = {"document_id", "tag_id"}))
+    @Builder.Default
+    private Set<Tag> tags = new HashSet<>();
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;

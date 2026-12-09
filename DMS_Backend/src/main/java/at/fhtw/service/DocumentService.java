@@ -3,6 +3,7 @@ package at.fhtw.service;
 import at.fhtw.exception.DocumentServiceException;
 import at.fhtw.dto.DocumentRequest;
 import at.fhtw.dto.DocumentResponse;
+import at.fhtw.dto.TagResponse;
 import at.fhtw.entity.Document;
 import at.fhtw.entity.DocumentStatus;
 import at.fhtw.exception.ResourceNotFoundException;
@@ -20,6 +21,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -57,6 +59,10 @@ public class DocumentService {
         Document document = documentRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Document not found with id: " + id));
         DocumentResponse response = toResponse(document);
+        response.setTags(document.getTags().stream()
+                .map(TagResponse::from)
+                .sorted(Comparator.comparing(TagResponse::name))
+                .toList());
         response.setOcrText(searchService.getOcrText(id));
         response.setStatus(DocumentMapper.statusWithSearch(document, response.getOcrText() != null).name());
         return response;

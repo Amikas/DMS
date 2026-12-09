@@ -16,10 +16,12 @@ public interface DocumentMapper {
     @Mapping(target = "ocrText", ignore = true)
     @Mapping(target = "summary", ignore = true)
     @Mapping(target = "summaryStartedAt", ignore = true)
+    @Mapping(target = "tags", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
     Document toEntity(DocumentRequest request);
 
+    @Mapping(target = "tags", ignore = true)
     DocumentResponse toResponse(Document document);
 
     static DocumentStatus statusWithSearch(Document document, boolean indexed) {

@@ -16,6 +16,11 @@ export interface CollectionResponse {
   documentIds: number[];
 }
 
+export interface TagResponse {
+  id: number;
+  name: string;
+}
+
 export interface DocumentRequest {
   title: string;
   description?: string;
@@ -36,4 +41,5 @@ export interface DocumentResponse {
   status: DocumentStatus;
   ocrText?: string;
   summary?: string;
+  tags?: TagResponse[];
 }

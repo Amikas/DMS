@@ -8,6 +8,7 @@ import { formatBytes } from '../lib/format'
 import type { DocumentRequest, DocumentResponse } from '../types'
 import ConfirmDialog from '../components/ConfirmDialog'
 import DocumentForm from '../components/DocumentForm'
+import DocumentTags from '../components/DocumentTags'
 import StatusBadge from '../components/StatusBadge'
 import TableSkeleton from '../components/TableSkeleton'
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -268,31 +269,34 @@ export default function DocumentDetail() {
           )}
         </div>
 
-        <Card className="h-fit">
-          <CardHeader>
-            <CardTitle>File details</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <dl className="flex flex-col gap-4">
-              <div className="flex flex-col gap-1">
-                <dt className="text-xs font-medium text-muted-foreground">File name</dt>
-                <dd className="font-mono text-xs break-all">{doc.fileName ?? '-'}</dd>
-              </div>
-              <div className="flex flex-col gap-1">
-                <dt className="text-xs font-medium text-muted-foreground">Path</dt>
-                <dd className="font-mono text-xs break-all">{doc.filePath ?? '-'}</dd>
-              </div>
-              <div className="flex flex-col gap-1">
-                <dt className="text-xs font-medium text-muted-foreground">Content type</dt>
-                <dd className="text-sm">{doc.contentType ?? '-'}</dd>
-              </div>
-              <div className="flex flex-col gap-1">
-                <dt className="text-xs font-medium text-muted-foreground">Size</dt>
-                <dd className="text-sm">{formatBytes(doc.fileSize)}</dd>
-              </div>
-            </dl>
-          </CardContent>
-        </Card>
+        <div className="flex flex-col gap-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>File details</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <dl className="flex flex-col gap-4">
+                <div className="flex flex-col gap-1">
+                  <dt className="text-xs font-medium text-muted-foreground">File name</dt>
+                  <dd className="font-mono text-xs break-all">{doc.fileName ?? '-'}</dd>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <dt className="text-xs font-medium text-muted-foreground">Path</dt>
+                  <dd className="font-mono text-xs break-all">{doc.filePath ?? '-'}</dd>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <dt className="text-xs font-medium text-muted-foreground">Content type</dt>
+                  <dd className="text-sm">{doc.contentType ?? '-'}</dd>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <dt className="text-xs font-medium text-muted-foreground">Size</dt>
+                  <dd className="text-sm">{formatBytes(doc.fileSize)}</dd>
+                </div>
+              </dl>
+            </CardContent>
+          </Card>
+          <DocumentTags key={doc.id} documentId={doc.id} initialTags={doc.tags ?? []} />
+        </div>
       </div>
 
       <ConfirmDialog
