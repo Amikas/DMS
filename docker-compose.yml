@@ -198,6 +198,27 @@ services:
       RABBITMQ_PASS: dms
       LLAMA_URL: http://llama:8080
 
+  dms-batch:
+    build: ./DMS_Batch
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: dms
+      PGUSER: dms
+      PGPASSWORD: dms
+      BATCH_CRON: "${BATCH_CRON:-0 1 * * *}"
+      BATCH_TIMEZONE: "${BATCH_TIMEZONE:-Europe/Vienna}"
+      BATCH_INPUT_DIR: "${BATCH_INPUT_DIR:-/batch/inbox}"
+      BATCH_ARCHIVE_DIR: "${BATCH_ARCHIVE_DIR:-/batch/archive}"
+      BATCH_FILENAME_PATTERN: "${BATCH_FILENAME_PATTERN:-access-*.xml}"
+      BATCH_PROCESSED_FILES: "${BATCH_PROCESSED_FILES:-archive}"
+    volumes:
+      - "${BATCH_DATA_DIR:-./DMS_Batch/data}:/batch"
+
 volumes:
   postgres_data:
   rabbitmq-lib:

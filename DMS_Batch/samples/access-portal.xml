@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<access-logs source="demo-portal">
+    <access id="evt-001" document-ref="DOC-42" action="view" occurred-at="2026-12-08T14:30:00+01:00"/>
+    <access id="evt-002" document-ref="DOC-42" action="download" occurred-at="2026-12-08T14:31:00+01:00"/>
+</access-logs>

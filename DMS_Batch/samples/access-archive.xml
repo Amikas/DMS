@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<access-logs source="demo-archive">
+    <access id="evt-001" document-ref="DOC-17" action="view" occurred-at="2026-12-08T15:00:00Z"/>
+</access-logs>
