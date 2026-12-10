@@ -21,6 +21,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.content;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.method;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.*;
@@ -80,6 +81,9 @@ class SearchServiceTest {
         when(mapper.toResponse(doc2)).thenReturn(DocumentResponse.builder().id(2L).title("Other").build());
 
         server.expect(requestTo("http://es:9200/documents/_search"))
+                .andExpect(content().json("""
+                        {"query":{"match":{"content":{"query":"Helo","fuzziness":"AUTO"}}},"size":50}
+                        """))
                 .andRespond(withSuccess("""
                         {"hits":{"hits":[
                           {"_id":"2","_source":{"content":"hello there"}},
@@ -87,7 +91,7 @@ class SearchServiceTest {
                         ]}}
                         """, MediaType.APPLICATION_JSON));
 
-        List<DocumentResponse> results = service.search("Hello");
+        List<DocumentResponse> results = service.search("Helo");
 
         assertEquals(2, results.size());
         assertEquals(2L, results.get(0).getId());

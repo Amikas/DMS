@@ -70,6 +70,8 @@ curl "http://localhost/api/documents/search?q=Hello"
 3. `dms-index-worker` writes the text to Elasticsearch (`documents` index).
 4. The dashboard search box queries `GET /api/documents/search?q=`, which asks Elasticsearch and joins the hits with the document rows in PostgreSQL.
 
+The full-text search tolerates typos. After uploading and indexing `HelloWorld.pdf`, both `Hello` and `Helo` find the document.
+
 Ports: libreFS S3 :9002 / console :9001 (`dms` / `dms-secret`), Elasticsearch :9200, Kibana :5601, Logstash JSON-lines TCP input :15000. Containers access libreFS on internal port 9000. Logstash writes received events to `dms-logs-*`.
 
 Document details retrieve the full OCR result from Elasticsearch and poll every two seconds while processing. Search returns an empty list before the first document has been indexed. Summaries are not part of Sprint 4.
